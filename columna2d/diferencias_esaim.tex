@@ -38,7 +38,8 @@ de Studies in Applied Mathematics (2024, e12741). El artículo no
 integra las ecuaciones en dos dimensiones: propone el sistema y, al
 final, una reducción 1.5D de la pared. La comparación es de cierres.
 La sección de ecuaciones enfrentadas copia cada fórmula del artículo
-y, debajo, la que anula la marcha.
+y, debajo, la que anula la marcha. La sección siguiente las reduce al
+estacionario axisimétrico, en \((r,z)\), que es el caso de la marcha.
 \end{abstract}
 
 \section{Qué se compara}
@@ -548,6 +549,274 @@ La Parte~I ya tenía dos temperaturas, sin \(L_x\) ni \(R_x\).
 
 Esta marcha no tiene ecuación de energía. \(T=1243{,}15\,\mathrm{K}\)
 en todo el conducto.
+
+\section{Reducción al estacionario axisimétrico}
+
+Se eliminan las derivadas temporales. El flujo no depende de \(\theta\) y
+no tiene componente azimutal, así que cada incógnita es función de
+\((r,z)\). El eje es \(r=0\) y la pared es \(r=R\). \(z\) apunta hacia
+arriba. Con eso, la divergencia de un campo \(\mathbf{v}=v_r\mathbf{e}_r+v_z\mathbf{e}_z\)
+y la derivada a lo largo de una fase quedan
+\begin{equation}
+\label{eq:divcil}
+\begin{aligned}
+\operatorname{div}\mathbf{v}
+&=
+\frac{1}{r}\p_r(r v_r)+\p_z v_z,\\
+(\mathbf{u}\cdot\nabla)
+&=
+u_r\p_r+u_z\p_z.
+\end{aligned}
+\end{equation}
+La gravedad de la Parte~I es \(\mathbf{g}=-\bar g\,\mathbf{e}_z\), con
+\(\bar g=9{,}81\,\mathrm{m\,s^{-2}}\). Esta reducción conserva el radio:
+no es la reducción 1.5D del artículo. Las fuerzas \(F_{sw}\) y \(F_{gw}\)
+aparecen sólo si, además, se promedia la sección y se sustituye
+\(\operatorname{div}\mathbf{D}\) por una fricción de pared.
+
+El paso de la forma conservativa a la aceleración usa la masa
+estacionaria. Si \(\operatorname{div}(\alpha\rho\mathbf{u})=\Gamma_{\alpha}\),
+\begin{equation}
+\label{eq:conserv}
+\bigl[\operatorname{div}(\alpha\rho\,\mathbf{u}\otimes\mathbf{u})\bigr]_{z}
+=
+\alpha\rho\,(\mathbf{u}\cdot\nabla)u_z
++u_z\Gamma_{\alpha},
+\end{equation}
+y lo mismo en \(r\), porque \(u_\theta=0\). En la suspensión
+\(\Gamma_{\alpha}=-R_w\). En el gas, \(\Gamma_{\alpha}=R_w\).
+
+\subsection{Masa}
+
+ESAIM (35.1) y (35.2), ya en \((r,z)\):
+\begin{equation}
+\label{eq:masaR}
+\begin{aligned}
+\frac{1}{r}\p_r\bigl(r(1-\phi)\rho_s u_{s,r}\bigr)
++\p_z\bigl((1-\phi)\rho_s u_{s,z}\bigr)
+&=
+-R_w,\\
+\frac{1}{r}\p_r\bigl(r\,\phi\rho_g u_{g,r}\bigr)
++\p_z(\phi\rho_g u_{g,z})
+&=
+R_w.
+\end{aligned}
+\end{equation}
+La (35.3) queda
+\begin{equation}
+\label{eq:aguaR}
+\frac{1}{r}\p_r\bigl(r\,q\,u_{s,r}\bigr)+\p_z(q\,u_{s,z})=0,
+\end{equation}
+con
+\(q=(1-\phi)\bigl(\rho_s-(\rho_s-\phi_x\rho_x)C_w\bigr)\).
+
+La masa de la marcha es \eqref{eq:masaC}. Tiene la misma divergencia.
+Cambian el nombre de la fase condensada, \(\rho_m\) en lugar de
+\(\rho_s(\phi_x,C_w)\), y \(\Gamma\) en lugar de \(R_w\). La marcha no
+tiene \eqref{eq:aguaR}: el agua disuelta es \(n(P,\xi_\ast)\) de
+\eqref{eq:nC}.
+
+\subsection{Fracción de gas y radio}
+
+(35.7) queda
+\begin{equation}
+\label{eq:rpR2}
+u_{s,r}\p_r\phi+u_{s,z}\p_z\phi
+=
+\phi(1-\phi)\frac{3}{4\eta_l}
+\left(p_g-p_s-\frac{2\sigma}{r_b}\right).
+\end{equation}
+Si \(N\) no es constante, la Parte~I pide, en lugar de la relación
+algebraica, la (2.38a) estacionaria
+\begin{equation}
+\label{eq:RR}
+u_{l,r}\p_r R+u_{l,z}\p_z R
+=
+\frac{R}{4\eta_l}
+\left(p_g-p_l-\frac{2\sigma}{R}\right).
+\end{equation}
+Con \(N\) constante, los dos papers conservan
+\(r_b^3=3\phi/\bigl(4\pi N(1-\phi)\bigr)\). La reducción no cambia esa
+fórmula.
+
+La marcha no tiene \eqref{eq:rpR2} ni \eqref{eq:RR}. \(\phi\) sale de
+\eqref{eq:masaC} y el radio sigue siendo el algebraico, aunque \(N\)
+cumpla \eqref{eq:NC}.
+
+\subsection{Momento}
+
+En la suspensión, la componente axial de (35.5) queda
+\begin{equation}
+\label{eq:sz}
+\begin{aligned}
+&(1-\phi)\rho_s\,(\mathbf{u}_s\cdot\nabla)u_{s,z}
+=
+-(1-\phi)\p_z p_s
+-\left(p_s-p_g+\frac{2\sigma}{r_b}\right)\p_z(1-\phi)\\
+&\quad
++\bigl[\operatorname{div}((1-\phi)\mathbf{D}_s)\bigr]_z
++K_d\phi(1-\phi)(u_{g,z}-u_{s,z})\\
+&\quad
+-(1-\phi)\rho_s g
++\frac{R_w}{2}(u_{s,z}-u_{g,z}).
+\end{aligned}
+\end{equation}
+La componente radial es la misma, con \(\p_z\) cambiado por \(\p_r\) y
+sin el peso. En el gas, la componente axial de (35.6) queda
+\begin{equation}
+\label{eq:gz}
+\begin{aligned}
+&\phi\rho_g\,(\mathbf{u}_g\cdot\nabla)u_{g,z}
+=
+-\phi\p_z p_g
++\bigl[\operatorname{div}(\phi\mathbf{D}_g)\bigr]_z\\
+&\quad
+-K_d\phi(1-\phi)(u_{g,z}-u_{s,z})
+-\phi\rho_g g
++\frac{R_w}{2}(u_{s,z}-u_{g,z}),
+\end{aligned}
+\end{equation}
+y la radial, otra vez, sin el peso. El término
+\((R_w/2)(u_s-u_g)\) es lo que deja el intercambio a velocidad
+\((\mathbf{u}_g+\mathbf{u}_s)/2\) después de usar \eqref{eq:conserv}.
+Está en las dos fases y no se apaga cuando \(f=1\).
+
+La marcha, en el mismo \((r,z)\), es \eqref{eq:momC}. Una sola presión,
+sin el término \((p_s-p_g+2\sigma/r_b)\p(1-\phi)\). El arrastre entra
+como \(+F_z\) en el fundido y \(-F_z\) en el gas. El intercambio entra
+como \(+\Gamma u_m\) sólo antes del frente, y después no entra.
+
+\subsection{Esfuerzo en el cilindro}
+
+Con \(\Theta=\operatorname{div}\mathbf{u}\) dado por \eqref{eq:divcil},
+las componentes de \(\mathbf{D}\) en \eqref{eq:DE} son
+\begin{equation}
+\label{eq:Dcomp}
+\begin{aligned}
+D_{rr}&=\lambda\Theta+2\eta\,\p_r u_r,\\
+D_{zz}&=\lambda\Theta+2\eta\,\p_z u_z,\\
+D_{\theta\theta}&=\lambda\Theta+2\eta\,u_r/r,\\
+D_{rz}&=\eta(\p_r u_z+\p_z u_r).
+\end{aligned}
+\end{equation}
+La divergencia, todavía axisimétrica, es
+\begin{equation}
+\label{eq:divD}
+\begin{aligned}
+(\operatorname{div}\mathbf{S})_z
+&=
+\frac{1}{r}\p_r(r S_{rz})+\p_z S_{zz},\\
+(\operatorname{div}\mathbf{S})_r
+&=
+\frac{1}{r}\p_r(r S_{rr})-\frac{S_{\theta\theta}}{r}+\p_z S_{rz}.
+\end{aligned}
+\end{equation}
+En la suspensión se toma \(\mathbf{S}=(1-\phi)\mathbf{D}_s\), con
+\(\eta_s=(1-f)\eta_l\theta(\phi_x)\) y \(\lambda_s=\eta_s/3\). En el gas,
+\(\mathbf{S}=\phi\mathbf{D}_g\), con \(\lambda_g=3\eta_g\). Cuando
+\(f\to 1\), \(\eta_s\to 0\) y \(\mathbf{D}_s\) desaparece: el fundido
+fragmentado no tiene esfuerzo viscoso. El gas conserva el suyo.
+
+La marcha usa \eqref{eq:divtau}. Es \eqref{eq:Dcomp}--\eqref{eq:divD}
+con \(\lambda=0\) y con \(\eta\) reemplazada por \(\mu(1-\phi)\) en el
+fundido y por \(10^{-5}\phi\) en el gas. Después del frente ese \(\mu(r)\)
+sigue siendo el perfil guardado en el cruce: el esfuerzo del fundido
+no se apaga.
+
+\subsection{Arrastre}
+
+\(K_d\) no cambia de forma al pasar a \((r,z)\). Sigue siendo
+\eqref{eq:KdE}, con
+\begin{equation}
+|\Delta\mathbf{u}|^2
+=
+(u_{g,r}-u_{s,r})^2+(u_{g,z}-u_{s,z})^2,
+\end{equation}
+y \(f=f(\phi(r,z))\) sigue siendo local. La reducción no convierte el
+frente en una sola altura.
+
+\(C\) de la marcha es \eqref{eq:CpreC} antes del frente y
+\eqref{eq:CpostC} después, en toda la sección, aunque el \(\phi\) de un
+nodo no haya llegado a \(\phi_{\mathrm{crit}}\).
+
+\subsection{Cristales y burbujas}
+
+(35.4) queda
+\begin{equation}
+\label{eq:xiR}
+\frac{1}{r}\p_r\bigl(r(1-\phi)\rho_x\phi_x u_{s,r}\bigr)
++\p_z\bigl((1-\phi)\rho_x\phi_x u_{s,z}\bigr)
+=
+-R_x,
+\end{equation}
+con el mismo \(R_x\) de \eqref{eq:RxE}. Sigue después de \(f=1\).
+La marcha transporta \(\xi\) con \eqref{eq:xiC}, y la fuente se anula
+en el frente.
+
+\(N\) sigue constante en los dos papers. La marcha sigue con
+\eqref{eq:NC}.
+
+\subsection{Pared}
+
+En esta reducción la pared es el borde \(r=R\), no una fuerza de
+volumen. La Parte~I pide, para las dos fases,
+\begin{equation}
+\label{eq:paredR}
+u_r(R)=0,
+\end{equation}
+y una de las dos condiciones
+\begin{equation}
+\label{eq:paredR2}
+u_z(R)=0
+\qquad\text{o}\qquad
+D_{rz}(R)=0.
+\end{equation}
+No distingue el antes y el después de fragmentar. ESAIM no escribe otra
+condición de borde bidimensional. La (59),
+\(F_{sw}=(8\eta_s/r_c^2)u_s(1-f)\) y
+\(F_{gw}=(0{,}03/(4r_c))\rho_g u_g|u_g|f\),
+es el paso posterior, el que promedia \(r\).
+
+La marcha, en el mismo borde, es \eqref{eq:paredC} antes del frente y
+\eqref{eq:tauC} después. Después del frente el fundido no cumple ni
+\(u_z(R)=0\) ni \(D_{rz}(R)=0\): el nodo copia el interior. El gas
+tampoco va a cero. La cara \(r=R\) lleva la tensión
+\((0{,}01/8)\rho_g|u|u\), que es la forma local de \(F_{gw}\) con
+coeficiente \(0{,}01\) en lugar de \(0{,}03\).
+
+\subsection{Temperatura}
+
+En (35.8) y (35.9) se eliminan los \(\p_t\) y cada
+\(\operatorname{div}\) pasa a \eqref{eq:divcil}. En el gas, el salto
+\(2\sigma/r_b\) está sólo dentro de \(\p_t(p_g-2\sigma/r_b)\), así que
+en estacionario sale de la ecuación. Queda
+\begin{equation}
+\label{eq:TgR}
+\begin{aligned}
+&\operatorname{div}(\phi c_{pg}\rho_g T_g\mathbf{u}_g)
+-\phi\,(\mathbf{u}_g\cdot\nabla p_g)\\
+&\quad
+-\gamma(T_g-T_s)
+-\operatorname{div}(\phi\kappa_g\nabla T_g)
+-\phi\mathbf{D}_g:\nabla\mathbf{u}_g
+=0.
+\end{aligned}
+\end{equation}
+La suspensión conserva el latente, la conducción, la disipación de
+\(\mathbf{D}_s\) y el trabajo de \(R_w\) y de \(R_x\), con los mismos
+\(\operatorname{div}\) cilíndricos. La marcha no tiene estas dos
+ecuaciones: \(T\) es constante.
+
+\subsection{Qué queda al frente}
+
+Con las mismas coordenadas, el régimen \(f=1\) del artículo es
+\eqref{eq:sz} y \eqref{eq:gz} con tres sustituciones: \(K_d\) en la rama
+de piroclastos de \eqref{eq:KdE}, \(\mathbf{D}_s=\mathbf{0}\), y \(R_w\)
+todavía presente. La pared bidimensional sigue siendo
+\eqref{eq:paredR}--\eqref{eq:paredR2}. La marcha, desde la altura del
+cruce, es \eqref{eq:momC} con \(I=F\), \(C\) dado por \eqref{eq:CpostC},
+\(\mu(r)\) congelada dentro de \eqref{eq:divtau}, \(\Gamma\) sólo en la
+masa, y la tensión \eqref{eq:tauC} en el gas.
 
 \section{Tiempo, geometría e incógnitas}
 
