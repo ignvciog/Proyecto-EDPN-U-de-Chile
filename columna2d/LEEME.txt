@@ -1,0 +1,41 @@
+Columna 2D, lista para seguir trabajando.
+
+Esta carpeta es el solver de la rama cursor/fd-column-completo-a5a4,
+sin el resto del repositorio. Los archivos son los de ese commit
+(342db0e, "Congelar la viscosidad del fundido al fragmentar").
+
+  RIconduit2D_prefrag.py   marcha bifásica, de la base a la boca
+  RIconduit2D_sinbub.py    tramo líquido, hasta la saturación
+  RIconduit2D_ur.py        la misma columna con velocidad radial libre
+  calbuco2015d.py          parámetros del Calbuco 2015
+  density.py               densidad del fundido
+  viscosity.py             viscosidad del fundido (Giordano et al. 2008)
+  fvrel.py                 viscosidad relativa por cristales
+
+Instalación, una vez, desde esta carpeta:
+
+  python -m pip install -r requirements.txt
+
+Correr la columna con v_in = 15.5 m/s y 13 radios:
+
+  python RIconduit2D_prefrag.py
+
+La velocidad de la corrida guardada:
+
+  python -c "import RIconduit2D_prefrag as M; M.evaluar_vin(14.336, n_r=13)"
+
+El tramo sólo líquido:
+
+  python RIconduit2D_sinbub.py
+
+La columna con u_r libre:
+
+  python RIconduit2D_ur.py
+
+Las figuras y el estado quedan en salida/, al lado de estos archivos.
+Esa carpeta no se versiona. Para guardar en otro lado:
+
+  export CONDUIT_SALIDA=/ruta/que/quieras
+
+La marcha de los 7 km no es inmediata. El tramo líquido termina rápido.
+El tramo con gas, y el cruce de la fragmentación, es el lento.
