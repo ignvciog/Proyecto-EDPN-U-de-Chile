@@ -39,3 +39,6 @@ Esa carpeta no se versiona. Para guardar en otro lado:
 
 La marcha de los 7 km no es inmediata. El tramo líquido termina rápido.
 El tramo con gas, y el cruce de la fragmentación, es el lento.
+
+Las diferencias con el modelo de Narbona-Reina, Burgisser, Collombet
+y Bresch están en diferencias_esaim.pdf (la fuente es diferencias_esaim.tex).

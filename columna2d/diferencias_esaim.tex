@@ -1,0 +1,546 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\p}{\partial}
+\newcommand{\Rv}{R_v}
+
+\title{\vspace{-1.2cm}\textbf{Diferencias entre la columna 2D\\
+y el modelo de Narbona-Reina \emph{et al.}}\\[0.3em]
+\large \texttt{RIconduit2D\_prefrag.py} frente al sistema de\\
+ESAIM: Proceedings and Surveys (hal-05446163v2)\\
+y a su base en Studies in Applied Mathematics (2024)}
+\author{Ignacio Gómez Gómez}
+\date{15 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.8cm}
+
+\begin{abstract}\noindent
+Se listan las diferencias entre el solver de esta carpeta,
+\texttt{RIconduit2D\_prefrag.py} junto con el tramo líquido
+\texttt{RIconduit2D\_sinbub.py}, y el sistema bifásico de
+Narbona-Reina, Burgisser, Collombet y Bresch. Ese sistema está en
+ESAIM: Proceedings and Surveys (hal-05446163v2) y extiende la Parte~I
+de Studies in Applied Mathematics (2024, e12741). El artículo no
+integra las ecuaciones en dos dimensiones: propone el sistema y, al
+final, una reducción 1.5D de la pared. La comparación es de cierres.
+\end{abstract}
+
+\section{Qué se compara}
+
+El código es la marcha estacionaria axisimétrica de
+\texttt{RIconduit2D\_prefrag.py}. Hasta la saturación integra el
+líquido de \texttt{RIconduit2D\_sinbub.py}. Desde que hay gas resuelve,
+en cada altura, la masa y el momento axial y radial de las dos fases,
+y el transporte de \(N\) y de \(\xi\). El caso es el de
+\texttt{calbuco2015d.py}: cilindro de radio \(R=16\,\mathrm{m}\), techo
+de cámara en \(H=-7000\,\mathrm{m}\), \(T=1243{,}15\,\mathrm{K}\),
+\(c_0=0{,}04\), \(\xi_0=0{,}25\).
+
+\texttt{RIconduit2D\_ur.py} es otra marcha, con la velocidad radial
+libre en todo el conducto. No es el sistema que se escribe abajo. El
+residuo que corre \texttt{prefrag} ya incluye \(u_r\) de las dos fases.
+
+El otro lado es el sistema (35.1)--(35.15) del artículo de ESAIM. Donde
+ese texto remite a la Parte~I, se usa esa parte \cite{narbona2024}. La
+Parte~II integra una versión 1.5D sin fragmentación y sin
+cristalización; no es el sistema de esta nota.
+
+\section{Lo que es el mismo tipo de modelo}
+
+\begin{itemize}[leftmargin=1.15em,itemsep=0.25em]
+\item Dos continuos. El condensado lleva una velocidad. El vapor de
+  agua lleva otra.
+\item Conducto vertical y gas ideal de agua, con
+  \(g=9{,}81\,\mathrm{m\,s^{-2}}\).
+  En el código, \(\Rv=461{,}11\,\mathrm{J\,kg^{-1}K^{-1}}\).
+  En la Parte~I, \(c_0=461{,}52\,\mathrm{J\,kg^{-1}K^{-1}}\).
+\item Henry es la solubilidad de equilibrio. En el código es
+  algebraica. En el artículo es el atractor de una ley de difusión.
+\item El radio de burbuja sale de una población monodispersa,
+  \(r_b^3=3\phi/\bigl(4\pi N(1-\phi)\bigr)\). Es (2.40) de la Parte~I
+  y (35.12) de ESAIM.
+\item El arrastre de piroclasto tiene la forma
+  \(3C_D\rho_g|\Delta\mathbf{u}|/(8r_a)\), con \(C_D=0{,}8\) y
+  \(r_a=10^{-3}\,\mathrm{m}\). El coeficiente vale
+  \(300\,\mathrm{m^{-1}}\). Es el régimen de piroclastos de la
+  ecuación (30) del artículo.
+\item La fragmentación es un cambio de cierre, no una ruptura de
+  películas.
+\item Ninguno de los dos transporta la forma de la burbuja.
+\end{itemize}
+
+\section{Tiempo, geometría e incógnitas}
+
+La marcha es estacionaria. Se integra en \(z\), de la cámara hacia la
+boca. El dominio es axisimétrico. Hay velocidad radial de las dos
+fases, y la presión es un campo \(P(r,z)\): el momento radial lleva
+\(\p_r P\).
+
+El artículo escribe un sistema transiente en tres dimensiones, con
+nueve incógnitas
+\begin{equation}
+\phi,\;\rho_g,\;C_w,\;\phi_x,\;
+\mathbf{u}_s,\;\mathbf{u}_g,\;p_s,\;T_g,\;T_s,
+\end{equation}
+\(p_g=c_0\rho_g T_g\) y \(r_b\) esclavo de \(\phi\). La velocidad
+\(\mathbf{u}_s\) es, a la vez, la de los cristales, el líquido seco y
+el agua disuelta.
+
+En el código, desde la exsolución, las incógnitas son
+\begin{equation}
+P,\;\phi,\;u_{m,z},\;u_{g,z},\;u_{m,r},\;u_{g,r},\;\xi,\;N,
+\end{equation}
+todas funciones de \((r,z)\), con \(T\) fijo. No hay segunda presión
+ni segunda temperatura.
+
+La reducción que el artículo sí escribe, sección~2.3, no resuelve el
+radio: promedia la sección y sustituye
+\(\operatorname{div}\mathbf{D}\) por una fricción de pared. La marcha
+hace lo contrario: deja \(r\) en la incógnita y tira el tiempo.
+
+\section{Presión}
+
+Hay una presión. Las dos fases usan el mismo \(P(r,z)\). En el momento
+no aparece \(2\sigma/r_b\). La tensión \(\sigma=0{,}1\,\mathrm{Pa\,m}\)
+entra sólo en el número capilar que elige la permeabilidad.
+
+El artículo mantiene \(p_g\) y \(p_s\). El lema~2.1 despeja
+\begin{equation}
+\label{eq:ps}
+p_s
+=
+p_g-\frac{2\sigma}{r_b}
+-\frac{4\eta_l}{3\phi}\operatorname{div}\mathbf{u}_s
++\frac{1}{1-\phi}
+\left(
+\frac{R_w}{\rho_w}
+-\frac{\rho_x-\rho_l}{\rho_x\rho_l}R_x
+\right).
+\end{equation}
+Ese salto entra en el momento por \(\nabla\bigl((1-\phi)p_s\bigr)\) y
+por \(-\bigl(p_g-2\sigma/r_b\bigr)\nabla(1-\phi)\). Con
+\(\phi=\phi(r,z)\) esos términos no se reducen a \(-(1-\phi)\nabla P\).
+
+Hasta la saturación el código usa otra relación, que el artículo no
+tiene. \texttt{sinbub} comprime el fundido con
+\(K=15\,\mathrm{GPa}\),
+\begin{equation}
+\label{eq:rho}
+\rho_m(P)=\rho_m(P_{\mathrm{base}})\,
+\exp\bigl((P-P_{\mathrm{base}})/K\bigr),
+\end{equation}
+y resuelve \(P(r,z)\), \(u_z(r,z)\) y \(u_r(r,z)\) sin gas. \(u_r=0\)
+en el eje, en la pared y en la base. La parábola es sólo el dato de
+\(u_z\) en \(z=H\). En el artículo la presión del condensado sale de
+\eqref{eq:ps}, no de un módulo.
+
+\section{Masa, fracción de gas y exsolución}
+
+\(\phi\) es incógnita de las dos masas. La fracción másica exsuelta es
+el equilibrio de Henry, la misma expresión del 1D. Antes de fragmentar
+usa el cristal local. Después, el cristal queda en el valor de ese
+nivel:
+\begin{equation}
+\label{eq:n}
+n
+=
+\frac{(1-\xi_0)c_0-(1-\xi_\ast)\,C_1 P^{\beta}}{1-C_1 P^{\beta}},
+\end{equation}
+con \(C_1=4{,}11\times 10^{-6}\), \(\beta=1/2\), y \(\xi_\ast=\xi\) o
+\(\xi_\ast=\xi_{\mathrm{final}}\) según el tramo. Si el numerador no
+es positivo, \(n=0\).
+
+El intercambio que ve el residuo es la derivada de ese \(n\) a lo largo
+del flujo de mezcla,
+\begin{equation}
+\label{eq:Gamma}
+\Gamma
+=
+j_r\p_r n+j_z\p_z n,
+\qquad
+\mathbf{j}
+=
+\rho_m(1-\phi)\mathbf{u}_m+\rho_g\phi\mathbf{u}_g.
+\end{equation}
+Con el residuo igualado a cero, la masa queda
+\begin{equation}
+\label{eq:masa}
+\begin{aligned}
+\p_z\bigl(\rho_m(1-\phi)u_{m,z}\bigr)
++\frac{1}{r}\p_r\bigl(r\rho_m(1-\phi)u_{m,r}\bigr)
+&=
+-\Gamma,\\
+\p_z\bigl(\rho_g\phi\,u_{g,z}\bigr)
++\frac{1}{r}\p_r\bigl(r\rho_g\phi\,u_{g,r}\bigr)
+&=
++\Gamma.
+\end{aligned}
+\end{equation}
+Si \(n\) crece a lo largo de \(\mathbf{j}\), el fundido pierde masa y el
+gas la gana. Sigue siendo equilibrio: no hay un tiempo de difusión.
+
+En el artículo \(\phi\) es Rayleigh--Plesset, la (35.7),
+\begin{equation}
+\label{eq:rp}
+\p_t\phi+\mathbf{u}_s\cdot\nabla\phi
+=
+\phi(1-\phi)\frac{3}{4\eta_l}
+\left(p_g-p_s-\frac{2\sigma}{r_b}\right).
+\end{equation}
+La viscosidad es la del líquido, no la de la suspensión. El corte no
+está en \eqref{eq:rp}. El agua disuelta se transporta y se relaja con
+\begin{equation}
+\label{eq:Rw}
+R_w
+=
+3^{1/3}\rho_w D\,
+\bigl(4\pi N\phi(1-\phi)\bigr)^{2/3}
+\frac{C_w-k_h\sqrt{p_g}}{1-\phi^{1/3}}.
+\end{equation}
+En la Parte~I la densidad de esa fórmula es \(\rho_l\). ESAIM la cambia
+a \(\rho_w\). El equilibrio de los dos es Henry. La diferencia es que
+en el código el desequilibrio es cero en todo \(z\).
+
+\section{Número de burbujas}
+
+\(N(r,z)\) se transporta con la velocidad del fundido. La fuente, antes
+de fragmentar, es la coalescencia por flotación del 1D: entra
+\((\rho_m-\rho_g)g/(9\mu)\), los tamaños \(F_1=1{,}8\) y \(F_2=0{,}2\),
+y la eficiencia \(F_c=1\). El corte del conducto no entra. Al
+fragmentar, \(\Gamma_N=0\) y \(N(r)\) queda fijo. En la base, si el
+fundido entra subsaturado, \(N(r)\) sale de Toramaru con la parábola de
+entrada; si ya entra con gas, \(N=10^{8}\,\mathrm{m^{-3}}\).
+
+Aunque \(N\) cambie, \(r_b\) se recalcula en cada nodo con la relación
+algebraica. La Parte~I hace lo contrario: declara \(N\) constante y, con
+eso, cierra \(R^3=3\phi/\bigl(4\pi N(1-\phi)\bigr)\). Si \(N\) no es
+constante, ese texto pide conservar el radio e integrar
+\begin{equation}
+\label{eq:rpR}
+\p_t R+\mathbf{u}_l\cdot\nabla R
+=
+\frac{R}{4\eta_l}
+\left(p_g-p_l-\frac{2\sigma}{R}\right).
+\end{equation}
+ESAIM hereda \(N\) constante y la relación algebraica. La marcha está
+en el caso que la Parte~I deja escrito como el que obliga a cambiar de
+cierre, y sigue usando la fórmula algebraica.
+
+La observación~2.4 de la Parte~I acota esa fórmula: por encima de
+\(\phi_c\sim 0{,}8\) la burbuja monodispersa deja de ser una escala
+única. El arrastre de piroclasto del código empieza al cruzar
+\(\phi_{\mathrm{crit}}(\mathrm{Ca})\), que en el estado de referencia
+queda cerca de \(0{,}56\), no en \(0{,}8\).
+
+\section{Momento}
+
+Con \(z\) hacia arriba, el residuo que se anula es, en la dirección
+axial,
+\begin{equation}
+\label{eq:momz}
+\begin{aligned}
+\rho_m(1-\phi)\,(\mathbf{u}_m\cdot\nabla)u_{m,z}
+&=
+-(1-\phi)\p_z P-\rho_m(1-\phi)\,g+I_z+(\operatorname{div}\boldsymbol{\tau}_m)_z,\\
+\rho_g\phi\,(\mathbf{u}_g\cdot\nabla)u_{g,z}
+&=
+-\phi\p_z P-\rho_g\phi\,g-I_z+(\operatorname{div}\boldsymbol{\tau}_g)_z.
+\end{aligned}
+\end{equation}
+En la dirección radial no hay peso, y \(\p_z P\) se cambia por
+\(\p_r P\). \(I_z=F_z\) después de fragmentar. Antes,
+\begin{equation}
+\label{eq:I}
+I_z=F_z+\Gamma\,u_{m,z},
+\qquad
+I_r=F_r+\Gamma\,u_{m,r}.
+\end{equation}
+\(F=C(u_g-u_m)\) es la fuerza por unidad de volumen sobre el fundido.
+El gas la recibe con el signo contrario. Esa suma \(\Gamma u_m\) es la
+alternativa de la Parte~I en que la masa exsuelta sale con la velocidad
+del líquido. ESAIM no usa esa alternativa: en (35.5) y (35.6) la masa
+que cambia de fase viaja siempre a \((\mathbf{u}_g+\mathbf{u}_s)/2\),
+multiplicada por \(R_w\).
+
+El esfuerzo que arma el código es el de \(\boldsymbol{\tau}=2\mu\mathbf{e}\)
+en axisimetría. El cortante radial de \(u_z\) es
+\(\mu(\p_r u_z+\p_z u_r)\). La extensión axial entra con \(2\mu\).
+No hay viscosidad de volumen \(\lambda\).
+
+\section{Arrastre}
+
+La función que llama el residuo es \texttt{\_C\_fases}. Antes de
+fragmentar,
+\begin{equation}
+\label{eq:Cpre}
+C
+=
+\bigl(C_{\mathrm{perm}}\bigr)^{s}
+\bigl(4{,}5\,\mu/r_b^2\bigr)^{1-s}
+\phi(1-\phi),
+\end{equation}
+con \(s\) un polinomio suave en \((\phi-\phi_{\mathrm{per}})/0{,}05\).
+El coeficiente \(4{,}5\mu/r_b^2\) es el de esfera sólida,
+\(6\pi\mu r_b\) por burbuja. Aquí \(\mu\) ya incluye el factor de
+burbujas de Kozono. La Parte~I, para burbuja limpia, usa
+\(3\eta_l/R^2\). \(C_{\mathrm{perm}}\) usa la viscosidad del gas,
+\(\mu_g=10^{-5}\,\mathrm{Pa\,s}\), y cambia en \(\mathrm{Re}=2200\):
+\begin{equation}
+\begin{aligned}
+k&=0{,}125\,r_b^2\,(\phi-\phi_{\mathrm{per}})^{2{,}1},\\
+C_{\mathrm{perm}}
+&=
+\begin{cases}
+\mu_g/k & \mathrm{Re}\le 2200,\\
+0{,}33\,\rho_g|\Delta u|/(4r_b) & \mathrm{Re}>2200.
+\end{cases}
+\end{aligned}
+\end{equation}
+\(\phi_{\mathrm{per}}\) sale del capilar
+\(\mathrm{Ca}=r_b\mu_{\mathrm{liq}}|u_m|/(\sigma R)\), con la
+viscosidad sin el factor de burbujas, y va de \(0{,}4\) a \(0{,}15\)
+cuando \(\mathrm{Ca}\) crece. El artículo, en todo el tramo permeable,
+usa Forchheimer
+\begin{equation}
+\label{eq:Kd}
+K_d
+=
+\eta_g/k_1+\rho_g|\Delta u|/k_2,
+\qquad
+k_1=10^{-17}(100\phi)^{3{,}4},
+\end{equation}
+con \(k_2=\sqrt{8k_1}\,\phi^{m+1/2}/f_0\), \(m=3{,}4\) y
+\(f_0=0{,}025\). No está en el código.
+
+Después de fragmentar el residuo usa sólo el piroclasto,
+\begin{equation}
+C=300\,\mathrm{m^{-1}}\,\rho_g\,|\Delta\mathbf{u}|\,\phi(1-\phi).
+\end{equation}
+No hay banda de mezcla con la permeabilidad. En el archivo queda otra
+función, \texttt{coef\_arrastre}, que sí mezcla Stokes, Darcy y
+piroclasto con los umbrales \(\phi_1\), \(\phi_2\) y
+\(\phi_{\mathrm{crit}}\). El residuo de la marcha no la llama.
+
+En el artículo el mismo \(K_d\) de \eqref{eq:Kd} se mezcla con el
+piroclasto mediante el exponente \(f\in[0,1]\) de fragmentación. El
+extremo \(f=1\) coincide con el coeficiente \(300\,\mathrm{m^{-1}}\)
+del código.
+
+\section{Viscosidad y cristales}
+
+Antes de fragmentar, \(\mu\) es Giordano \emph{et al.}\ (2008) con el
+agua disuelta \(C_1 P^{\beta}\), por el medio efectivo de dos sólidos
+del caso Calbuco (\(\mathtt{em2s}\)), por el factor de burbujas de
+Kozono. El corte que entra en esa viscosidad es
+\(\sqrt{(\p_r u_z)^2+(\p_z u_z)^2}\). El factor de Kozono usa además
+\(\mathrm{Ca}=r_b\mu|\dot\gamma|/3\). Después de fragmentar se guarda
+el perfil \(\mu(r)\) de ese nivel y se copia hacia arriba. El esfuerzo
+sigue pesado por \((1-\phi)\) en el fundido y por \(\phi\) en el gas,
+con \(\mu_g=10^{-5}\,\mathrm{Pa\,s}\).
+
+En el artículo
+\begin{equation}
+\eta_s=(1-f)\,\eta_l\,\theta(\phi_x),
+\end{equation}
+con el \(\theta\) de Costa y La Spina, empaquetamiento
+\(\phi_{cx}=0{,}592\). Cuando \(f\to 1\), \(\eta_s\to 0\). El tensor es
+newtoniano completo, con \(\lambda_g=3\eta_g\) y
+\(\lambda_s=\eta_s/3\), los valores de la Parte~I. El código tiene el
+modelo de Costa dentro de \texttt{fvrel}, pero el caso que corre es
+\(\mathtt{em2s}\), y además multiplica por el factor de burbujas.
+
+\(\xi\) sigue la cinética del 1D: equilibrio construido con el agua que
+Henry deja libre, tiempo \(t_{\mathrm{car}}=2\,\mathrm{h}\) y tope
+\(\xi_{\max}=0{,}5\). Al fragmentar, \(\Gamma_\xi=0\). La densidad del
+fundido es la compresión \eqref{eq:rho} alrededor del valor de Bottinga
+y Weill en la base; \(\xi\) no entra en ese exponente.
+
+En el artículo los cristales tienen densidad \(\rho_x\) constante,
+\(\rho_s=\phi_x\rho_x+(1-\phi_x)\rho_m(C_w)\), y la fuente es la de
+La Spina, con \(C_x^{\mathrm{eq}}\) un polinomio en \(p_s\), \(T_s\) y
+\(C_w\). No se apaga al fragmentar y libera calor latente.
+
+\section{Temperatura}
+
+La marcha es isoterma. No hay calor latente, ni conducción, ni
+disipación en una ecuación de energía.
+
+El artículo tiene \(T_g\) y \(T_s\). El gas conserva la ecuación de la
+Parte~I. La suspensión suma el latente \(L_x\), la disipación de
+\(\mathbf{D}_s\) y el trabajo de \(R_w\) y de \(R_x\).
+
+\section{Pared}
+
+En los dos tramos, \(u_r(R)=0\). Antes de fragmentar,
+\(u_{m,z}(R)=0\). La velocidad axial del gas en el nodo de la pared
+copia el nodo interior: la derivada radial es nula.
+
+Después de fragmentar el fundido no se frena: el nodo de pared copia el
+interior, así que el cortante molecular del fundido en \(r=R\) se apaga.
+El gas tampoco va a cero. La cara \(r=R\) sustituye el flujo viscoso
+del gas por la tensión
+\begin{equation}
+\label{eq:tau}
+\tau_{rz}^{(g)}(R)
+=
+-\frac{0{,}01}{8}\,\rho_g\,|u_{g,z}|\,u_{g,z},
+\end{equation}
+evaluada con la velocidad del nodo interior. El comentario del código
+atribuye el \(0{,}01\) y \(\sigma=0{,}1\,\mathrm{Pa\,m}\) a Castruccio
+\emph{et al.}\ (2025). En la reducción 1.5D del artículo la fricción
+es una fuerza de volumen,
+\begin{equation}
+\label{eq:pared}
+F_{sw}=\frac{8\eta_s}{r_c^2}u_s\,(1-f),
+\qquad
+F_{gw}=\frac{\lambda_w}{4r_c}\rho_g\,u_g|u_g|\,f,
+\end{equation}
+con \(\lambda_w=0{,}03\). La partición es la misma: antes roza el
+condensado, después el gas. El coeficiente turbulento es \(0{,}03\), y
+entra como fuerza de la sección, no como la tensión \eqref{eq:tau}
+sobre la malla radial. Para el sistema tridimensional, la Parte~I pide
+pared impermeable y deja elegir no-deslizamiento de las dos fases o
+tracción tangencial nula.
+
+\section{Cuándo se fragmenta}
+
+El cambio de cierre ocurre en una sola altura: la primera en que
+\(\max_r\phi\ge\phi_{\mathrm{crit}}-0{,}035\). El umbral se calcula una
+vez, en un estado de referencia con \(\phi=0{,}2\),
+\begin{equation}
+\phi_{\mathrm{crit}}
+=
+\frac{0{,}785-0{,}525}{2}\,\operatorname{erf}(\log_{10}\mathrm{Ca})
++\frac{0{,}785+0{,}525}{2}.
+\end{equation}
+Ahí \(\mathrm{Ca}=\dot\varepsilon\,\mu\,r_b/0{,}3\), con
+\(\dot\varepsilon\) el promedio de \(|\p_z u|\) y \(v_{\mathrm{in}}/R\)
+en ese estado. No es el capilar \(r_b\mu|u_m|/(\sigma R)\) que elige
+\(\phi_{\mathrm{per}}\). Como el criterio mira el máximo de la sección,
+el frente es una altura, no una curva \(z_f(r)\).
+
+El criterio por defecto del artículo es local y más alto. Con
+\(\phi_l=0{,}8\) y \(\phi_h=0{,}85\),
+\begin{equation}
+f_\phi
+=
+\min\bigl(1,\max\bigl(0,(\phi-0{,}8)/(0{,}85-0{,}8)\bigr)\bigr).
+\end{equation}
+Puede valer entre 0 y 1 en un mismo punto. Dejan escritos, y la marcha
+no usa, el de sobrepresión de Mueller \emph{et al.}\ (2008), con
+\(\delta p_h=10^{7}\,\mathrm{Pa}\), y el de corte de Gonnermann
+(2015), \(\dot\gamma=\|\mathbf{D}(\mathbf{u}_s)\|\) contra
+\(\eta_l/G\) con \(G=10^{10}\,\mathrm{Pa}\). Esos \(f\) multiplican el
+arrastre y \(\eta_s\). No cambian la ecuación de \(\phi\).
+
+\section{Corte y vesicularidad}
+
+La crítica de que la vesicularidad no ve el esfuerzo cortante se aplica
+a los dos, y no por la misma ecuación.
+
+En la marcha, \(\phi\) sale de la masa con \(n\) en equilibrio. El
+corte entra en la viscosidad, en \(\phi_{\mathrm{per}}(\mathrm{Ca})\) y
+en el \(\phi_{\mathrm{crit}}\) que se fija una vez. No hay una forma
+\(D\) con
+\begin{equation}
+\frac{\mathrm{D}D}{\mathrm{D}t}
+=
+\dot\gamma\,f(D)-\frac{\sigma}{\mu r_b}\,g(D)
+\end{equation}
+ni una permeabilidad \(k=k(\phi,D)\).
+
+En el artículo, \(\phi\) responde a \(p_g-p_s-2\sigma/r_b\). Eso es
+crecimiento por sobrepresión. El corte entra sólo si se elige el
+criterio opcional de Gonnermann, y entonces cambia \(f\), no \(\phi\).
+
+\section{Tabla}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.15cm}>{\raggedright\arraybackslash}p{5.55cm}>{\raggedright\arraybackslash}p{5.55cm}@{}}
+\toprule
+Cierre & \texttt{prefrag} & ESAIM, con la Parte~I \\
+\midrule
+Tiempo y dominio
+& Estacionario, axisimétrico, con \(u_r\) y \(P(r,z)\)
+& Transiente, tres dimensiones. La reducción escrita es 1.5D \\
+\addlinespace
+Presión
+& Una, \(P(r,z)\). Sin salto capilar en el momento
+& \(p_g\) y \(p_s\), con \eqref{eq:ps} \\
+\addlinespace
+\(\phi\)
+& Masa, con \(n(P,\xi)\) en equilibrio
+& Rayleigh--Plesset \eqref{eq:rp} \\
+\addlinespace
+Exsolución
+& \(\Gamma=\mathbf{j}\cdot\nabla n\). En el momento, \(\Gamma u_m\) sólo antes de fragmentar
+& Difusión \(R_w\), siempre a \((\mathbf{u}_g+\mathbf{u}_s)/2\) \\
+\addlinespace
+\(N\)
+& Coalescencia por flotación, luego congelada. \(r_b\) algebraico
+& \(N\) constante. Si varía, la Parte~I pide \eqref{eq:rpR} \\
+\addlinespace
+Arrastre previo
+& Stokes \(4{,}5\mu/r_b^2\), luego Darcy o inercial según \(\mathrm{Re}\) y \(\phi_{\mathrm{per}}(\mathrm{Ca})\)
+& Forchheimer \eqref{eq:Kd}. La Parte~I tenía \(3\eta_l/R^2\) y luego Darcy \\
+\addlinespace
+Arrastre posterior
+& Piroclasto, \(300\,\mathrm{m^{-1}}\), sin banda
+& Mezcla de \eqref{eq:Kd} con el piroclasto entre \(0{,}8\) y \(0{,}85\) \\
+\addlinespace
+Viscosidad
+& Giordano, \(\mathtt{em2s}\) y burbujas de Kozono. Tras fragmentar, \(\mu(r)\) congelada. Sin \(\lambda\)
+& \(\eta_s=(1-f)\eta_l\theta(\phi_x)\), con \(\lambda_g=3\eta_g\) y \(\lambda_s=\eta_s/3\) \\
+\addlinespace
+Cristales
+& Cinética del 1D, congelada al fragmentar. \(\rho_m\) con \(K=15\,\mathrm{GPa}\)
+& \(R_x\) de La Spina, \(\rho_s=\rho_s(\phi_x,C_w)\), calor latente \\
+\addlinespace
+Temperatura
+& Isoterma, \(1243{,}15\,\mathrm{K}\)
+& \(T_g\) y \(T_s\) \\
+\addlinespace
+Pared
+& Antes, \(u_m(R)=0\) y \(\p_r u_{g,z}(R)=0\). Después, fundido libre y \(\tau\) de gas con coeficiente \(0{,}01\)
+& En 1.5D, \eqref{eq:pared} con \(\lambda_w=0{,}03\). En 3D, no-deslizamiento o tracción nula \\
+\addlinespace
+Fragmentación
+& Una altura, cuando \(\max_r\phi\) pasa \(\phi_{\mathrm{crit}}(\mathrm{Ca})-0{,}035\)
+& \(f_\phi\) local en \([0{,}8,\,0{,}85]\). Opcionales: sobrepresión y tiempo de Maxwell \\
+\addlinespace
+Forma de la burbuja
+& No hay ecuación. El corte entra en \(\mu\), en \(\phi_{\mathrm{per}}\) y en el umbral
+& No hay ecuación. El corte sólo entra en el criterio opcional de \(f\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{esaim}
+G.~Narbona-Reina, A.~Burgisser, M.~Collombet y D.~Bresch.
+Two-phase magma flow with phase exchange including fragmentation and
+crystallization.
+ESAIM: Proceedings and Surveys. HAL hal-05446163v2.
+\bibitem{narbona2024}
+G.~Narbona-Reina, D.~Bresch, A.~Burgisser y M.~Collombet.
+Two-phase magma flow with phase exchange: Part~I. Physical modeling of
+a volcanic conduit.
+Studies in Applied Mathematics, 153(3):e12741, 2024.
+\end{thebibliography}
+
+\end{document}
