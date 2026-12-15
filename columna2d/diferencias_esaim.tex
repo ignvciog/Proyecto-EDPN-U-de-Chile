@@ -37,8 +37,8 @@ ESAIM: Proceedings and Surveys (hal-05446163v2) y extiende la Parte~I
 de Studies in Applied Mathematics (2024, e12741). El artículo no
 integra las ecuaciones en dos dimensiones: propone el sistema y, al
 final, una reducción 1.5D de la pared. La comparación es de cierres.
-La sección sobre el tramo fragmentado escribe, en cada cierre, la
-fórmula del paper y la fórmula de esta marcha.
+La sección de ecuaciones enfrentadas copia cada fórmula del artículo
+y, debajo, la que anula la marcha.
 \end{abstract}
 
 \section{Qué se compara}
@@ -84,6 +84,470 @@ cristalización; no es el sistema de esta nota.
   películas.
 \item Ninguno de los dos transporta la forma de la burbuja.
 \end{itemize}
+
+\section{Las ecuaciones, una junto a la otra}
+
+Cada bloque copia primero la ecuación del artículo y después la que
+el residuo de la marcha iguala a cero. En el artículo el sistema es
+transiente y tridimensional, y el residuo está en forma conservativa.
+En la marcha es estacionario y axisimétrico, y el momento está escrito
+sobre la aceleración. En la Parte~I el vector de gravedad es
+\(\mathbf{g}=(0,0,-\bar g)\), con \(\bar g=9{,}81\). En la marcha \(z\)
+apunta hacia arriba y el peso entra como \(-\rho g\) en la componente
+axial.
+
+\subsection{Masa}
+
+ESAIM (35.1) y (35.2):
+\begin{equation}
+\label{eq:masaE}
+\begin{aligned}
+\p_t\bigl((1-\phi)\rho_s\bigr)
++\operatorname{div}\bigl((1-\phi)\rho_s\mathbf{u}_s\bigr)
+&=
+-R_w,\\
+\p_t(\phi\rho_g)
++\operatorname{div}(\phi\rho_g\mathbf{u}_g)
+&=
+R_w.
+\end{aligned}
+\end{equation}
+La (35.3) transporta, sin fuente, la combinación de óxidos y agua
+disuelta
+\((1-\phi)\bigl(\rho_s-(\rho_s-\phi_x\rho_x)C_w\bigr)\).
+
+Esta marcha:
+\begin{equation}
+\label{eq:masaC}
+\begin{aligned}
+\p_z\bigl(\rho_m(1-\phi)u_{m,z}\bigr)
++\frac{1}{r}\p_r\bigl(r\,\rho_m(1-\phi)u_{m,r}\bigr)
+&=
+-\Gamma,\\
+\p_z\bigl(\rho_g\phi\,u_{g,z}\bigr)
++\frac{1}{r}\p_r\bigl(r\,\rho_g\phi\,u_{g,r}\bigr)
+&=
++\Gamma.
+\end{aligned}
+\end{equation}
+No hay una tercera masa. El agua disuelta es el equilibrio de Henry,
+no una incógnita.
+
+\subsection{Fracción de gas}
+
+ESAIM (35.7), Rayleigh--Plesset:
+\begin{equation}
+\label{eq:rpE}
+\p_t\phi+\mathbf{u}_s\cdot\nabla\phi
+=
+\phi(1-\phi)\frac{3}{4\eta_l}
+\left(p_g-p_s-\frac{2\sigma}{r_b}\right).
+\end{equation}
+\(\eta_l\) es la viscosidad del líquido. El corte no entra.
+
+Esta marcha no tiene esa ecuación. \(\phi(r,z)\) es incógnita de
+\eqref{eq:masaC}, con la fracción másica exsuelta
+\begin{equation}
+\label{eq:nC}
+n
+=
+\max\left(
+\frac{(1-\xi_0)c_0-(1-\xi_\ast)\,C_1 P^{\beta}}{1-C_1 P^{\beta}},\,
+0
+\right),
+\end{equation}
+\(C_1=4{,}11\times 10^{-6}\), \(\beta=1/2\). Antes del frente,
+\(\xi_\ast=\xi\). Después, \(\xi_\ast\) es el perfil guardado en el
+nivel del cruce.
+
+\subsection{Agua que cambia de fase}
+
+ESAIM (35.13):
+\begin{equation}
+\label{eq:RwE}
+R_w
+=
+3^{1/3}\rho_w D\,
+\bigl(4\pi N\phi(1-\phi)\bigr)^{2/3}
+\frac{C_w-k_h\sqrt{p_g}}{1-\phi^{1/3}}.
+\end{equation}
+En el momento, (35.5) y (35.6) multiplican \(R_w\) por
+\((\mathbf{u}_g+\mathbf{u}_s)/2\), antes y después de fragmentar.
+La Parte~I usa la misma velocidad media en el sistema que cierra, su
+(2.66), y la densidad de la difusión es \(\rho_l\), no \(\rho_w\). Si
+\(R_{\mathrm{H_2O}}\ge 0\), la alternativa (2.67) pone la velocidad del
+líquido.
+
+Esta marcha:
+\begin{equation}
+\label{eq:GC}
+\Gamma=\mathbf{j}\cdot\nabla n,
+\qquad
+\mathbf{j}
+=
+\rho_m(1-\phi)\mathbf{u}_m+\rho_g\phi\mathbf{u}_g.
+\end{equation}
+En el momento, \(\Gamma\mathbf{u}_m\) entra sólo antes del frente.
+Después el intercambio del momento es el arrastre solo.
+
+\subsection{Momento}
+
+ESAIM (35.5), suspensión:
+\begin{equation}
+\label{eq:momE}
+\begin{aligned}
+&\p_t\bigl((1-\phi)\rho_s\mathbf{u}_s\bigr)
++\operatorname{div}\bigl((1-\phi)\rho_s\mathbf{u}_s\otimes\mathbf{u}_s\bigr)
++\nabla\bigl((1-\phi)p_s\bigr)
+-\operatorname{div}\bigl((1-\phi)\mathbf{D}_s\bigr)\\
+&\quad
+-\left(p_g-\frac{2\sigma}{r_b}\right)\nabla(1-\phi)
+-K_d\phi(1-\phi)(\mathbf{u}_g-\mathbf{u}_s)\\
+&\quad
+-(1-\phi)\rho_s\mathbf{g}
++\frac{\mathbf{u}_g+\mathbf{u}_s}{2}\,R_w
+=0.
+\end{aligned}
+\end{equation}
+ESAIM (35.6), gas:
+\begin{equation}
+\label{eq:momEg}
+\begin{aligned}
+&\p_t(\phi\rho_g\mathbf{u}_g)
++\operatorname{div}(\phi\rho_g\mathbf{u}_g\otimes\mathbf{u}_g)
++\nabla(\phi p_g)
+-\operatorname{div}(\phi\mathbf{D}_g)
+-p_g\nabla\phi\\
+&\quad
++K_d\phi(1-\phi)(\mathbf{u}_g-\mathbf{u}_s)
+-\phi\rho_g\mathbf{g}
+-\frac{\mathbf{u}_g+\mathbf{u}_s}{2}\,R_w
+=0.
+\end{aligned}
+\end{equation}
+\(K_d\) es el de (30), así que el mismo \(f\) cambia el arrastre dentro
+de estas dos ecuaciones. \(f\) no multiplica a \(R_w\) ni al salto
+\(2\sigma/r_b\).
+
+Esta marcha, componente axial, \(z\) hacia arriba:
+\begin{equation}
+\label{eq:momC}
+\begin{aligned}
+\rho_m(1-\phi)\,(\mathbf{u}_m\cdot\nabla)u_{m,z}
+&=
+-(1-\phi)\p_z P
+-\rho_m(1-\phi)\,g
++I_z
++(\operatorname{div}\boldsymbol{\tau}_m)_z,\\
+\rho_g\phi\,(\mathbf{u}_g\cdot\nabla)u_{g,z}
+&=
+-\phi\p_z P
+-\rho_g\phi\,g
+-I_z
++(\operatorname{div}\boldsymbol{\tau}_g)_z.
+\end{aligned}
+\end{equation}
+En la componente radial no hay peso y \(\p_z P\) se cambia por
+\(\p_r P\). La fuerza sobre el fundido es
+\(\mathbf{F}=C(\mathbf{u}_g-\mathbf{u}_m)\). Antes del frente,
+\(I=\mathbf{F}+\Gamma\mathbf{u}_m\). Después,
+\begin{equation}
+\label{eq:IC}
+I_z=F_z,
+\qquad
+I_r=F_r.
+\end{equation}
+Hay una presión. No aparece \(\nabla\bigl((1-\phi)p_s\bigr)\) ni
+\((p_g-2\sigma/r_b)\nabla(1-\phi)\).
+
+\subsection{Presión de la suspensión}
+
+Lema 2.1 de ESAIM, su (36):
+\begin{equation}
+\label{eq:psE}
+p_s
+=
+p_g-\frac{2\sigma}{r_b}
+-\frac{4\eta_l}{3\phi}\operatorname{div}\mathbf{u}_s
++\frac{1}{1-\phi}
+\left(
+\frac{R_w}{\rho_w}
+-\frac{\rho_x-\rho_l}{\rho_x\rho_l}R_x
+\right),
+\end{equation}
+con \(p_g=c_0\rho_g T_g\). La Parte~I despeja la misma relación sin
+\(R_x\), porque no hay cristales, y con \(\rho_l\) constante.
+
+Esta marcha usa el mismo \(P(r,z)\) en las dos fases. Hasta la
+saturación, y también después, la densidad del fundido es
+\begin{equation}
+\label{eq:rhoC}
+\rho_m(P)
+=
+\rho_m(P_{\mathrm{base}})\,
+\exp\bigl((P-P_{\mathrm{base}})/K\bigr),
+\qquad
+K=15\,\mathrm{GPa}.
+\end{equation}
+
+\subsection{Arrastre}
+
+Parte~I, (2.12), sin piroclastos:
+\begin{equation}
+\label{eq:KdI}
+K_d
+=
+\begin{cases}
+3\eta_l/R^2 & \phi<\phi_{bp}\sim 0{,}6,\\
+\eta_g/k & \phi_{bp}<\phi<\phi_c\sim 0{,}8.
+\end{cases}
+\end{equation}
+ESAIM (30) lo reemplaza por
+\begin{equation}
+\label{eq:KdE}
+K_d
+=
+\begin{cases}
+\eta_g/k_1+(\rho_g/k_2)\,|\Delta\mathbf{u}|
+& \text{permeable},\\[0.35em]
+\dfrac{3C_D}{8r_a}\,\rho_g\,|\Delta\mathbf{u}|
+& \text{piroclastos},\\[0.55em]
+\Bigl(\dfrac{\eta_g}{k_1}+\dfrac{\rho_g}{k_2}\,|\Delta\mathbf{u}|\Bigr)^{1-f}
+\Bigl(\dfrac{3C_D}{8r_a}\,\rho_g\,|\Delta\mathbf{u}|\Bigr)^{f}
+& \text{transición},
+\end{cases}
+\end{equation}
+\(k_1=10^{-17}(100\phi)^{3{,}4}\),
+\(k_2=\sqrt{8k_1}\,\phi^{m+1/2}/f_0\), \(m=3{,}4\), \(f_0=0{,}025\),
+\(C_D=0{,}8\), \(r_a=10^{-3}\,\mathrm{m}\). La fuerza es
+\(K_d\phi(1-\phi)(\mathbf{u}_g-\mathbf{u}_s)\).
+
+Esta marcha, antes del frente:
+\begin{equation}
+\label{eq:CpreC}
+\begin{aligned}
+C
+&=
+\bigl(C_{\mathrm{perm}}\bigr)^{s}
+\bigl(4{,}5\,\mu/r_b^2\bigr)^{1-s}
+\phi(1-\phi),\\
+C_{\mathrm{perm}}
+&=
+\begin{cases}
+\mu_g/k & \mathrm{Re}\le 2200,\\
+0{,}33\,\rho_g|\Delta\mathbf{u}|/(4r_b) & \mathrm{Re}>2200,
+\end{cases}\\
+k
+&=
+0{,}125\,r_b^2\,(\phi-\phi_{\mathrm{per}})^{2{,}1}.
+\end{aligned}
+\end{equation}
+\(s\) es el polinomio suave en \((\phi-\phi_{\mathrm{per}})/0{,}05\),
+\(\mu_g=10^{-5}\,\mathrm{Pa\,s}\) y
+\(\phi_{\mathrm{per}}\) sale de
+\(\mathrm{Ca}=r_b\mu_{\mathrm{liq}}|u_m|/(\sigma R)\).
+Después del frente, en toda la sección,
+\begin{equation}
+\label{eq:CpostC}
+C
+=
+300\,\mathrm{m^{-1}}\,
+\rho_g\,|\Delta\mathbf{u}|\,\phi(1-\phi).
+\end{equation}
+Es la rama de piroclastos de \eqref{eq:KdE}, sin el factor
+\((\,\cdot\,)^{1-f}\).
+
+\subsection{Tensor viscoso}
+
+ESAIM (35.15), y la frase que la sigue:
+\begin{equation}
+\label{eq:DE}
+\begin{aligned}
+\mathbf{D}_g
+&=
+\lambda_g(\operatorname{div}\mathbf{u}_g)\,\mathbf{I}
++2\eta_g\,\mathbf{e}(\mathbf{u}_g),\\
+\mathbf{D}_s
+&=
+\lambda_s(\operatorname{div}\mathbf{u}_s)\,\mathbf{I}
++2\eta_s\,\mathbf{e}(\mathbf{u}_s),
+\end{aligned}
+\end{equation}
+\(\mathbf{e}(\mathbf{u})=\tfrac12(\nabla\mathbf{u}+\nabla\mathbf{u}^{t})\),
+\(\lambda_g=3\eta_g\) y \(\lambda_s=\eta_s/3\).
+La viscosidad que multiplica \(\mathbf{D}_s\) es
+\begin{equation}
+\label{eq:etasE}
+\eta_s=(1-f)\,\eta_l\,\theta(\phi_x).
+\end{equation}
+Con \(f\to 1\), \(\eta_s\to 0\).
+
+Esta marcha usa \(\boldsymbol{\tau}=2\mu\mathbf{e}\), sin \(\lambda\).
+En componentes, con \(\mu_m=\mu(1-\phi)\) y \(\mu_g=10^{-5}\phi\),
+\begin{equation}
+\label{eq:divtau}
+\begin{aligned}
+(\operatorname{div}\boldsymbol{\tau})_z
+&=
+\frac{1}{r}\p_r\bigl[r\mu(\p_r u_z+\p_z u_r)\bigr]
++\p_z(2\mu\,\p_z u_z),\\
+(\operatorname{div}\boldsymbol{\tau})_r
+&=
+\frac{1}{r}\p_r(r\,2\mu\,\p_r u_r)
+-\frac{2\mu u_r}{r^2}
++\p_z\bigl[\mu(\p_z u_r+\p_r u_z)\bigr].
+\end{aligned}
+\end{equation}
+Antes del frente, \(\mu\) es Giordano por el medio efectivo
+\(\mathtt{em2s}\) por el factor de burbujas de Kozono. Después, \(\mu(r)\)
+es el perfil guardado en el nivel del cruce.
+
+\subsection{Cristales}
+
+ESAIM (35.4) y (35.14):
+\begin{equation}
+\label{eq:RxE}
+\begin{aligned}
+\p_t\bigl((1-\phi)\rho_x\phi_x\bigr)
++\operatorname{div}\bigl((1-\phi)\rho_x\phi_x\mathbf{u}_s\bigr)
+&=
+-R_x,\\
+R_x
+&=
+\frac{1}{\tau_x}(1-\phi)\rho_x\bigl(\phi_x-\phi_x^{\mathrm{eq}}\bigr).
+\end{aligned}
+\end{equation}
+\(\phi_x^{\mathrm{eq}}\) depende de \(p_s\), \(T_s\) y \(C_w\). La fuente
+sigue después de fragmentar y entra en la energía por el latente
+\(L_x\). La densidad es (35.11),
+\(\rho_s=\phi_x\rho_x+(1-\phi_x)\rho_m(C_w)\).
+
+Esta marcha transporta la fracción másica \(\xi\), no \(\phi_x\):
+\begin{equation}
+\label{eq:xiC}
+(\mathbf{u}_m\cdot\nabla)\xi
+=
+\begin{cases}
+\Gamma_\xi & \text{antes del frente},\\
+0 & \text{después}.
+\end{cases}
+\end{equation}
+\(\Gamma_\xi\) es la cinética del 1D, con tiempo
+\(t_{\mathrm{car}}=2\,\mathrm{h}\) y tope \(\xi_{\max}=0{,}5\).
+\(\xi\) no entra en \eqref{eq:rhoC}.
+
+\subsection{Número de burbujas y radio}
+
+Los dos papers:
+\begin{equation}
+\label{eq:rbE}
+N=\mathrm{constante},
+\qquad
+r_b^3=\frac{3\phi}{4\pi N(1-\phi)}.
+\end{equation}
+Es (35.12) y (2.40). La Parte~I agrega: si \(N\) no es constante, \(R\)
+se queda como incógnita y se integra
+\begin{equation}
+\label{eq:rpRE}
+\p_t R+\mathbf{u}_l\cdot\nabla R
+=
+\frac{R}{4\eta_l}
+\left(p_g-p_l-\frac{2\sigma}{R}\right).
+\end{equation}
+
+Esta marcha transporta \(N\) con la velocidad del fundido. La fuente es
+la coalescencia por flotación antes del frente y cero después, y el
+radio sigue siendo el algebraico:
+\begin{equation}
+\label{eq:NC}
+(\mathbf{u}_m\cdot\nabla)N
+=
+\begin{cases}
+\Gamma_N & \text{antes},\\
+0 & \text{después},
+\end{cases}
+\qquad
+r_b^3=\frac{3\phi}{4\pi N(1-\phi)}.
+\end{equation}
+\(\Gamma_N\) lleva \((\rho_m-\rho_g)g/(9\mu)\), \(F_1=1{,}8\),
+\(F_2=0{,}2\) y \(F_c=1\).
+
+\subsection{Pared}
+
+ESAIM sólo en la reducción 1.5D, ecuación (59):
+\begin{equation}
+\label{eq:FE}
+F_{sw}=\frac{8\eta_s}{r_c^2}u_s\,(1-f),
+\qquad
+F_{gw}=\frac{0{,}03}{4r_c}\,\rho_g\,u_g|u_g|\,f.
+\end{equation}
+Con \(f=1\), \(F_{gw}\) es la fuerza de sección de la tensión
+\(\tau=(0{,}03/8)\,\rho_g|u_g|u_g\).
+La Parte~I, en el sistema tridimensional, no parte la pared en dos
+regímenes. Pide \((\mathbf{u}_l)|_{\mathrm{pared}}=(\mathbf{u}_g)|_{\mathrm{pared}}=\mathbf{0}\),
+o bien velocidad normal nula y tracción tangencial nula en las dos
+fases.
+
+Esta marcha, en la malla radial. Antes del frente,
+\begin{equation}
+\label{eq:paredC}
+u_{m,z}(R)=0,
+\qquad
+\p_r u_{g,z}(R)=0,
+\qquad
+u_r(R)=0.
+\end{equation}
+Después, \(u_r(R)=0\), el fundido y el gas copian el nodo interior, y
+la cara del gas impone
+\begin{equation}
+\label{eq:tauC}
+\tau_{rz}^{(g)}(R)
+=
+-\frac{0{,}01}{8}\,\rho_g\,|u_{g,z}|\,u_{g,z}.
+\end{equation}
+
+\subsection{Temperatura}
+
+ESAIM (35.8) y (35.9). El gas:
+\begin{equation}
+\label{eq:TgE}
+\begin{aligned}
+&\p_t(\phi c_{pg}\rho_g T_g)
++\operatorname{div}(\phi c_{pg}\rho_g T_g\mathbf{u}_g)
+-\phi\left(\p_t\Bigl(p_g-\frac{2\sigma}{r_b}\Bigr)
++\mathbf{u}_g\cdot\nabla p_g\right)\\
+&\quad
+-\gamma(T_g-T_s)
+-\operatorname{div}(\phi\kappa_g\nabla T_g)
+-\phi\mathbf{D}_g:\nabla\mathbf{u}_g
+=0.
+\end{aligned}
+\end{equation}
+La suspensión:
+\begin{equation}
+\label{eq:TsE}
+\begin{aligned}
+&\p_t\bigl((1-\phi)c_{ps}\rho_s T_s\bigr)
++\operatorname{div}\bigl((1-\phi)c_{ps}\rho_s T_s\mathbf{u}_s\bigr)\\
+&\quad
+-L_x\bigl(\p_t((1-\phi)\phi_x\rho_x)
++\operatorname{div}((1-\phi)\phi_x\rho_x\mathbf{u}_s)\bigr)\\
+&\quad
++\gamma(T_g-T_s)
+-\operatorname{div}((1-\phi)\kappa_s\nabla T_s)
+-(1-\phi)\mathbf{D}_s:\nabla\mathbf{u}_s\\
+&\quad
+-p_s\left(
+\frac{R_w}{\rho_w}
+-\frac{\rho_x-\rho_l}{\rho_x\rho_l}R_x
+\right)
+=0.
+\end{aligned}
+\end{equation}
+La Parte~I ya tenía dos temperaturas, sin \(L_x\) ni \(R_x\).
+
+Esta marcha no tiene ecuación de energía. \(T=1243{,}15\,\mathrm{K}\)
+en todo el conducto.
 
 \section{Tiempo, geometría e incógnitas}
 
