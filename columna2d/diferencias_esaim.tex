@@ -22,7 +22,7 @@ y el modelo de Narbona-Reina \emph{et al.}}\\[0.3em]
 ESAIM: Proceedings and Surveys (hal-05446163v2)\\
 y a su base en Studies in Applied Mathematics (2024)}
 \author{Ignacio Gómez Gómez}
-\date{15 de diciembre de 2026}
+\date{19 de diciembre de 2026}
 
 \begin{document}
 \maketitle
@@ -40,6 +40,9 @@ final, una reducción 1.5D de la pared. La comparación es de cierres.
 La sección de ecuaciones enfrentadas copia cada fórmula del artículo
 y, debajo, la que anula la marcha. La sección siguiente las reduce al
 estacionario axisimétrico, en \((r,z)\), que es el caso de la marcha.
+La sección de condiciones de borde copia las de la Parte~I para todas
+las variables, en la base, en la boca y en la pared, y dice qué impone
+la marcha en cada uno de esos bordes.
 \end{abstract}
 
 \section{Qué se compara}
@@ -818,6 +821,193 @@ cruce, es \eqref{eq:momC} con \(I=F\), \(C\) dado por \eqref{eq:CpostC},
 \(\mu(r)\) congelada dentro de \eqref{eq:divtau}, \(\Gamma\) sólo en la
 masa, y la tensión \eqref{eq:tauC} en el gas.
 
+\section{Condiciones de borde}
+
+ESAIM no escribe las condiciones de borde. Las escribe la Parte~I, en
+la sección~3, para el cilindro
+\(\partial\Omega=\Gamma_b\cup\Gamma_t\cup\Gamma_w\).
+\(\Gamma_b\) es la base, \(\Gamma_t\) la boca y \(\Gamma_w\) la pared.
+Las normales \(\mathbf{n}_b\), \(\mathbf{n}_t\) y \(\mathbf{n}_w\)
+apuntan hacia afuera. El sistema es transiente, viscoso y con
+conducción, y el flujo se supone subsónico. Las incógnitas de la
+Parte~I son \(\phi\), \(\rho_g\), \(C_l\), \(p_l\), \(\mathbf{u}_l\),
+\(\mathbf{u}_g\), \(T_g\) y \(T_l\). \(p_g=c_0\rho_g T_g\). El radio
+sale de
+\begin{equation}
+\label{eq:RN}
+R^3=\frac{3\phi}{4\pi N(1-\phi)},
+\end{equation}
+con \(N\) constante, y \(R_{\mathrm{H_2O}}\) es algebraica. Esas tres
+no reciben condición de borde. La Tabla~5 suma dos datos de \(N\) y
+\(R\); las condiciones que el texto escribe, (3.3)--(3.9), no los
+incluyen.
+
+En la base hay dos opciones. Con velocidades impuestas, (3.3),
+\begin{equation}
+\label{eq:bcu}
+\begin{aligned}
+\mathbf{u}_l&=\mathbf{u}_l^{b},&
+\mathbf{u}_g&=\mathbf{u}_g^{b},&
+\mathbf{u}_l\cdot\mathbf{n}_b&<0,&
+\mathbf{u}_g\cdot\mathbf{n}_b&<0,\\
+\rho_g&=\rho_g^{b},&
+\phi&=\phi^{b},&
+C_l&=C_l^{b},\\
+T_g&=T_g^{b},&
+T_l&=T_l^{b}.
+\end{aligned}
+\end{equation}
+\(p_g\) queda fijada por la ley del gas. \(p_l\) sale de la relación
+(2.75), que despeja la presión del líquido a partir de \(p_g\), de
+\(\phi\), de \(\operatorname{div}\mathbf{u}_l\) y de \(R_{\mathrm{H_2O}}\).
+
+Con presiones impuestas, (3.4),
+\begin{equation}
+\label{eq:bcp}
+\begin{aligned}
+p_g&=p_g^{b},&
+p_l&=p_l^{b},&
+T_g&=T_g^{b},&
+T_l&=T_l^{b},\\
+(\mathbf{u}_g)_{\tan}&=\mathbf{0},&
+(\mathbf{u}_l)_{\tan}&=\mathbf{0},\\
+\bigl(\mathbf{D}_g\mathbf{n}_b\bigr)_{n}&=0,&
+\bigl(\mathbf{D}_l\mathbf{n}_b\bigr)_{n}&=0,\\
+\phi&=\phi^{b},&
+C_l&=C_l^{b}.
+\end{aligned}
+\end{equation}
+La velocidad normal de cada fase queda libre. \(\rho_g\) sale de
+\(p_g\) y de \(T_g\). \(p_l^{b}\) tiene que ser compatible con (2.75).
+
+En la boca, si las dos velocidades salen, (3.5a),
+\begin{equation}
+\label{eq:out}
+\begin{aligned}
+p_l&=p_l^{t},&
+\bigl(\mathbf{D}_l\mathbf{n}_t\bigr)_{n}&=0,&
+\bigl(\mathbf{D}_l\mathbf{n}_t\bigr)_{\tan}&=\mathbf{0},&
+\mathbf{u}_l\cdot\mathbf{n}_t&>0,\\
+p_g&=p_g^{t},&
+\bigl(\mathbf{D}_g\mathbf{n}_t\bigr)_{n}&=0,&
+\bigl(\mathbf{D}_g\mathbf{n}_t\bigr)_{\tan}&=\mathbf{0},&
+\mathbf{u}_g\cdot\mathbf{n}_t&>0.
+\end{aligned}
+\end{equation}
+\(\phi\), \(C_l\), \(\rho_g\), \(T_g\) y \(T_l\) no se fijan. Si alguna
+velocidad entra, (3.5b) agrega, para esa fase,
+\begin{equation}
+\label{eq:outin}
+\begin{aligned}
+\phi&=\phi^{t},&
+C_l&=C_l^{t},&
+T_l&=T_l^{t}
+&&\text{si }\mathbf{u}_l\cdot\mathbf{n}_t<0,\\
+\rho_g&=\rho_g^{t},&
+T_g&=T_g^{t}
+&&\text{si }\mathbf{u}_g\cdot\mathbf{n}_t<0.
+\end{aligned}
+\end{equation}
+
+En la pared las dos fases van juntas. Hay cuatro opciones:
+\begin{equation}
+\label{eq:wall36}
+\mathbf{u}_l=\mathbf{0},\qquad
+\mathbf{u}_g=\mathbf{0},\qquad
+T_g=T_g^{w},\qquad
+T_l=T_l^{w},
+\end{equation}
+\begin{equation}
+\label{eq:wall37}
+\mathbf{u}_l=\mathbf{0},\qquad
+\mathbf{u}_g=\mathbf{0},\qquad
+\p_n T_g=0,\qquad
+\p_n T_l=0,
+\end{equation}
+\begin{equation}
+\label{eq:wall38}
+\mathbf{u}_l=\mathbf{0},\qquad
+\mathbf{u}_g=\mathbf{0},\qquad
+\p_n T_g=q_g,\qquad
+\p_n T_l=q_l,
+\end{equation}
+\begin{equation}
+\label{eq:wall39}
+\begin{aligned}
+\mathbf{u}_l\cdot\mathbf{n}_w&=0,&
+\mathbf{u}_g\cdot\mathbf{n}_w&=0,&
+\p_n T_g&=0,&
+\p_n T_l&=0,\\
+\bigl(\mathbf{D}_l\mathbf{n}_w\bigr)_{\tan}&=\mathbf{0},&
+\bigl(\mathbf{D}_g\mathbf{n}_w\bigr)_{\tan}&=\mathbf{0}.
+\end{aligned}
+\end{equation}
+Son (3.6), no-deslizamiento isotermo; (3.7), no-deslizamiento
+adiabático; (3.8), no-deslizamiento con flujo de calor; y (3.9),
+deslizamiento adiabático. En las cuatro, \(\phi\), \(\rho_g\), \(C_l\),
+\(p_l\) y \(p_g\) quedan libres en la pared. Ninguna de las cuatro
+cambia al fragmentar.
+
+Sin conducción, las temperaturas solo se dan en la base. La pared
+queda, (3.10),
+\begin{equation}
+\label{eq:wall310}
+\mathbf{u}_l=\mathbf{u}_g=\mathbf{0},
+\end{equation}
+o bien
+\begin{equation}
+\label{eq:wall310s}
+\mathbf{u}_l\cdot\mathbf{n}_w=\mathbf{u}_g\cdot\mathbf{n}_w=0,
+\qquad
+\bigl(\mathbf{D}_l\cdot\mathbf{n}_w\bigr)_{\tan}
+=
+\bigl(\mathbf{D}_g\cdot\mathbf{n}_w\bigr)_{\tan}
+=\mathbf{0}.
+\end{equation}
+Si además se apaga la viscosidad de las dos fases, en la boca solo
+quedan \(p_l\) y \(p_g\), y en la pared de deslizamiento solo quedan
+las dos velocidades normales. Si se apaga solo la viscosidad del gas y
+se conserva la del líquido, (3.12), la tracción tangencial nula queda
+únicamente en \(\mathbf{D}_l\), y la boca conserva la tracción nula del
+líquido.
+
+ESAIM usa las mismas condiciones, con \(C_w\) en el lugar de \(C_l\),
+\(\mathbf{u}_s\) en el de \(\mathbf{u}_l\), \(p_s\) en el de \(p_l\) y
+\(T_s\) en el de \(T_l\). La incógnita nueva es \(\phi_x\). Se
+transporta como \(C_l\), así que el dato va en la base,
+\(\phi_x=\phi_x^{b}\), y en la boca solo si la suspensión entra. En la
+reducción 1.5D la pared deja de ser un borde.
+\(-\operatorname{div}\mathbf{D}\) se sustituye por \eqref{eq:FE}, y
+\(\phi\), \(C_w\), \(\phi_x\), \(\rho_g\) y las temperaturas no reciben
+condición lateral.
+
+En \((r,z)\) la pared es \(r=R\) y la normal es \(\mathbf{e}_r\).
+\eqref{eq:wall310} pide \(u_r(R)=u_z(R)=0\) en las dos fases.
+\eqref{eq:wall310s} pide \(u_r(R)=0\) y \(D_{rz}(R)=0\) en las dos
+fases. El eje \(r=0\) no es borde del cilindro tridimensional. En la
+reducción axisimétrica hace falta la simetría: \(u_r=0\) y derivadas
+radiales pares de \(P\), de \(\phi\) y de \(u_z\).
+
+La marcha no usa \eqref{eq:bcu}--\eqref{eq:wall39}. En \(z=H\),
+\texttt{sinbub} impone
+\begin{equation}
+\label{eq:baseC}
+P(r,H)=P_{\mathrm{base}},
+\qquad
+u_z(r,H)=2v_{\mathrm{in}}\bigl(1-(r/R)^2\bigr),
+\qquad
+u_r(r,H)=0.
+\end{equation}
+Al saturar, el tramo bifásico copia ese perfil en las dos fases, con
+\(\phi=0\), \(\xi=\xi_0\) y el \(N(r)\) de Toramaru. En la pared, antes
+del frente, vale \eqref{eq:paredC}. Después vale \eqref{eq:tauC}: el
+fundido queda libre y el gas lleva la tensión de Darcy--Weisbach con
+coeficiente \(0{,}01\). En la boca no se impone la presión. La marcha
+se detiene en \(z=0\), o antes si \(P\) en el eje baja de
+\(1{,}05\,P_{\mathrm{atm}}\) o si el número de Mach de la mezcla llega
+a \(0{,}98\). \(T\) no tiene condición de borde: vale
+\(1243{,}15\,\mathrm{K}\) en todo el conducto.
+
 \section{Tiempo, geometría e incógnitas}
 
 La marcha es estacionaria. Se integra en \(z\), de la cámara hacia la
@@ -1149,7 +1339,9 @@ condensado, después el gas. El coeficiente turbulento es \(0{,}03\), y
 entra como fuerza de la sección, no como la tensión \eqref{eq:tau}
 sobre la malla radial. Para el sistema tridimensional, la Parte~I pide
 pared impermeable y deja elegir no-deslizamiento de las dos fases o
-tracción tangencial nula.
+tracción tangencial nula. El listado de todas las variables, en la
+base, en la boca y en la pared, está en la sección de condiciones de
+borde.
 
 \section{Cuándo se fragmenta}
 
